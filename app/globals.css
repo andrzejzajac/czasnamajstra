@@ -1151,6 +1151,23 @@ main {
   opacity: 0.85;
 }
 
+/* три картки послуг в один ряд (головна); на вузьких екранах — одна під одною (див. @media нижче) */
+.packages-list-three {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.packages-list-three .package {
+  aspect-ratio: 3 / 4;
+}
+
+.packages-list-three .package-name {
+  font-size: clamp(20px, 2.1vw, 34px);
+}
+
+.packages-list-three .package-text {
+  max-width: 320px;
+}
+
 /* окремі блоки на всю ширину, один під одним (сторінка «Usługi») */
 .packages-list-stacked {
   grid-template-columns: minmax(0, 1fr);
@@ -1292,6 +1309,16 @@ main {
   .packages-list {
     grid-template-columns: minmax(0, 1fr);
   }
+
+  .packages-list-three .package {
+    aspect-ratio: 4 / 3;
+  }
+}
+
+@media (max-width: 640px) {
+  .packages-list-three .package {
+    aspect-ratio: 4 / 5;
+  }
 }
 
 @media (max-width: 640px) {
@@ -1304,7 +1331,8 @@ main {
     aspect-ratio: 4 / 5;
   }
 
-  .package-name {
+  .package-name,
+  .packages-list-three .package-name {
     font-size: 6.4vw;
   }
 

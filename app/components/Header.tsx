@@ -4,9 +4,8 @@ import Link from "next/link";
 import { useEffect, useRef } from "react";
 import Logo from "./Logo";
 
-// Remonty — головна сторінка, Usługi (/uslugi) — окрема сторінка
+// Usługi (/uslugi) — окрема сторінка; на головну веде логотип
 const links = [
-  { label: "Remonty", href: "/" },
   { label: "Usługi", href: "/uslugi" },
 ];
 

@@ -3,9 +3,9 @@ import type { MetadataRoute } from "next";
 // Опис сайту для телефонів (додавання на головний екран) і пошуковиків.
 export default function manifest(): MetadataRoute.Manifest {
   return {
-    name: "Czas na Majstra — remonty i wykończenia mieszkań",
+    name: "Czas na Majstra — montaż mebli, złota rączka, remonty kosmetyczne",
     short_name: "Czas na Majstra",
-    description: "Remonty i wykończenia mieszkań pod klucz w Warszawie.",
+    description: "Montaż mebli, złota rączka i remonty kosmetyczne w Warszawie.",
     start_url: "/",
     display: "browser",
     background_color: "#ffffff",

@@ -1,13 +1,10 @@
 // Спільні дані фірми для SEO: адреса сайту, контакти і розмітка schema.org (JSON-LD),
-// з якої Google розуміє, що це місцева ремонтна фірма у Варшаві.
-import { PACKAGES } from "./packages";
+// з якої Google розуміє, що це місцева фірма у Варшаві (послуги майстра).
+import { HOME_SERVICES } from "./services";
 
 export const SITE_URL = "https://czasnamajstra.com";
 export const SITE_NAME = "Czas na Majstra";
 export const PHONE = "+48 793 651 242";
-
-// Найнижча ціна «від» за м² серед пакетів — показується на першому екрані й у даних для Google.
-export const PRICE_FROM = Math.min(...PACKAGES.map((p) => p.price));
 
 // Райони Варшави, де працюємо.
 export const DISTRICTS = [
@@ -37,9 +34,8 @@ export const businessJsonLd = {
       logo: `${SITE_URL}/icon.png`,
       image: `${SITE_URL}/opengraph-image.jpg`,
       description:
-        "Remonty i wykończenia mieszkań pod klucz oraz drobne naprawy w Warszawie.",
+        "Montaż mebli, złota rączka i remonty kosmetyczne w Warszawie.",
       telephone: "+48793651242",
-      priceRange: `od ${PRICE_FROM} zł/m²`,
       currenciesAccepted: "PLN",
       address: {
         "@type": "PostalAddress",
@@ -67,31 +63,22 @@ export const businessJsonLd = {
   ],
 };
 
-// Ремонт під ключ — для головної: пакети з ціною «від» за м², точна ціна — після заміру.
-export const renovationJsonLd = {
+// Послуги на головній: montaż mebli, złota rączka, remonty kosmetyczne.
+export const homeServicesJsonLd = {
   "@context": "https://schema.org",
   "@type": "Service",
-  "@id": `${SITE_URL}/#remonty`,
-  name: "Remonty i wykończenia mieszkań pod klucz",
-  serviceType: "Remont mieszkania",
+  "@id": `${SITE_URL}/#uslugi`,
+  name: "Montaż mebli, złota rączka i remonty kosmetyczne w Warszawie",
+  serviceType: "Złota rączka",
   provider: { "@id": BUSINESS_ID },
   areaServed: { "@type": "City", name: "Warszawa" },
   url: SITE_URL,
   hasOfferCatalog: {
     "@type": "OfferCatalog",
-    name: "Pakiety remontowe",
-    itemListElement: PACKAGES.map((p) => ({
+    name: "Usługi",
+    itemListElement: HOME_SERVICES.map((s) => ({
       "@type": "Offer",
-      name: p.name,
-      description: p.text,
-      priceCurrency: "PLN",
-      priceSpecification: {
-        "@type": "UnitPriceSpecification",
-        minPrice: p.price,
-        priceCurrency: "PLN",
-        unitCode: "MTK",
-        unitText: "m²",
-      },
+      itemOffered: { "@type": "Service", name: s.name, description: s.text },
     })),
   },
 };

@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { PICK_PACKAGE_EVENT } from "./Packages";
+import { PICK_HOME_SERVICE_EVENT } from "./ServiceCards";
 
 const PHONE = "+48 793 651 242";
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
@@ -17,16 +17,16 @@ export default function LeadForm() {
   const [name, setName] = useState("");
   const [contact, setContact] = useState("");
   const ready = name.trim().length > 0 && isContact(contact.trim());
-  // пакет, обраний кнопкою в блоці «Pakiety», непомітно додається до заявки
-  const [pack, setPack] = useState("");
+  // послуга, обрана кнопкою на картці, непомітно додається до заявки
+  const [service, setService] = useState("");
   const [sending, setSending] = useState(false);
   const [sent, setSent] = useState(false);
   const [error, setError] = useState("");
 
   useEffect(() => {
-    const onPick = (e: Event) => setPack((e as CustomEvent<string>).detail);
-    window.addEventListener(PICK_PACKAGE_EVENT, onPick);
-    return () => window.removeEventListener(PICK_PACKAGE_EVENT, onPick);
+    const onPick = (e: Event) => setService((e as CustomEvent<string>).detail);
+    window.addEventListener(PICK_HOME_SERVICE_EVENT, onPick);
+    return () => window.removeEventListener(PICK_HOME_SERVICE_EVENT, onPick);
   }, []);
 
   const submit = async (e: React.FormEvent) => {
@@ -35,9 +35,7 @@ export default function LeadForm() {
     setSending(true);
     setError("");
     try {
-      const problem = ["Remont mieszkania", pack && `Pakiet: ${pack}`]
-        .filter(Boolean)
-        .join("\n");
+      const problem = service ? `Usługa: ${service}` : "Zapytanie ze strony głównej";
       const body = new FormData();
       body.append("problem", problem);
       body.append("name", name.trim());

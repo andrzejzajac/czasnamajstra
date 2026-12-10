@@ -7,7 +7,6 @@ const PHONE_HREF = "tel:+48793651242";
 
 // ті самі пункти, що й у шапці
 const links = [
-  { label: "Remonty", href: "/" },
   { label: "Usługi", href: "/uslugi" },
 ];
 

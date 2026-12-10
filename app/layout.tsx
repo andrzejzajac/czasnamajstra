@@ -15,12 +15,12 @@ const helveticaNeue = localFont({
 });
 
 const DESCRIPTION =
-  "Remonty i wykończenia mieszkań pod klucz w Warszawie od 1000 zł/m². Pomiar, wycena przed rozpoczęciem prac, realizacja i odbiór. Zadzwoń: +48 793 651 242.";
+  "Montaż mebli, złota rączka i remonty kosmetyczne w Warszawie. Zadzwoń: +48 793 651 242.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
-    default: "Czas na Majstra — remonty i wykończenia mieszkań w Warszawie",
+    default: "Czas na Majstra — montaż mebli, złota rączka i remonty kosmetyczne w Warszawie",
     template: "%s — Czas na Majstra",
   },
   description: DESCRIPTION,
@@ -37,7 +37,7 @@ export const metadata: Metadata = {
     locale: "pl_PL",
     url: SITE_URL,
     siteName: SITE_NAME,
-    title: "Czas na Majstra — remonty i wykończenia mieszkań w Warszawie",
+    title: "Czas na Majstra — montaż mebli, złota rączka i remonty kosmetyczne w Warszawie",
     description: DESCRIPTION,
   },
 };
