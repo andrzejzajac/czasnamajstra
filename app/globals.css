@@ -1151,23 +1151,6 @@ main {
   opacity: 0.85;
 }
 
-/* три картки послуг в один ряд (головна); на вузьких екранах — одна під одною (див. @media нижче) */
-.packages-list-three {
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-}
-
-.packages-list-three .package {
-  aspect-ratio: 3 / 4;
-}
-
-.packages-list-three .package-name {
-  font-size: clamp(20px, 2.1vw, 34px);
-}
-
-.packages-list-three .package-text {
-  max-width: 320px;
-}
-
 /* окремі блоки на всю ширину, один під одним (сторінка «Usługi») */
 .packages-list-stacked {
   grid-template-columns: minmax(0, 1fr);
@@ -1310,15 +1293,6 @@ main {
     grid-template-columns: minmax(0, 1fr);
   }
 
-  .packages-list-three .package {
-    aspect-ratio: 4 / 3;
-  }
-}
-
-@media (max-width: 640px) {
-  .packages-list-three .package {
-    aspect-ratio: 4 / 5;
-  }
 }
 
 @media (max-width: 640px) {
@@ -1331,8 +1305,7 @@ main {
     aspect-ratio: 4 / 5;
   }
 
-  .package-name,
-  .packages-list-three .package-name {
+  .package-name {
     font-size: 6.4vw;
   }
 
@@ -1618,5 +1591,478 @@ main {
 
   .footer-brand {
     grid-column: 1 / -1;
+  }
+}
+
+/* ---------- Головна: перший екран із формою заявки ---------- */
+
+.hl {
+  padding: 80px 0 96px;
+  border-bottom: 1px solid #000;
+}
+
+.hl-inner,
+.sc-inner {
+  max-width: 1075px;
+  margin: 0 auto;
+}
+
+.hl-inner {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 420px;
+  gap: 64px;
+  align-items: start;
+}
+
+.hl-label {
+  margin: 0 0 24px;
+  color: var(--muted);
+  font-size: 14px;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+/* червоний квадрат, як у логотипі */
+.hl-label::before {
+  content: "";
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  margin-right: 10px;
+  background: var(--accent);
+}
+
+.hl-title {
+  margin: 0;
+  color: #000;
+  font-size: clamp(48px, 7.4vw, 104px);
+  font-weight: 700;
+  line-height: 0.9;
+  letter-spacing: -0.03em;
+  text-transform: uppercase;
+  text-wrap: balance;
+}
+
+.hl-sub {
+  max-width: 460px;
+  margin: 32px 0 0;
+  font-size: 20px;
+  line-height: 1.4;
+}
+
+.hl-benefits {
+  margin: 32px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.hl-benefits li {
+  position: relative;
+  padding: 12px 0 12px 32px;
+  border-top: 1px solid #d6d6d6;
+  font-size: 16px;
+  font-weight: 500;
+}
+
+.hl-benefits li:last-child {
+  border-bottom: 1px solid #d6d6d6;
+}
+
+/* галочка */
+.hl-benefits li::before {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 2px;
+  width: 12px;
+  height: 6px;
+  border-bottom: 2px solid var(--accent);
+  border-left: 2px solid var(--accent);
+  transform: translateY(-70%) rotate(-45deg);
+}
+
+.hl-phone {
+  display: inline-flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-top: 32px;
+  color: #000;
+  font-size: 28px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  text-decoration: none;
+}
+
+.hl-phone-label {
+  color: var(--muted);
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.hl-phone:hover {
+  color: var(--accent);
+}
+
+/* форма — сірий блок без тіні, прямі кути */
+.hl-card {
+  padding: 32px;
+  background: var(--bg);
+  scroll-margin-top: 80px;
+}
+
+.hl-form {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.hl-services {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0 0 14px;
+  padding: 0;
+  border: 0;
+}
+
+.hl-legend {
+  margin-bottom: 14px;
+  padding: 0;
+  font-size: 22px;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+.hl-chip {
+  position: relative;
+  cursor: pointer;
+}
+
+.hl-chip input {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.hl-chip span {
+  display: inline-flex;
+  align-items: center;
+  height: 40px;
+  padding: 0 16px;
+  border: 1px solid #000;
+  background: #fff;
+  font-size: 15px;
+  font-weight: 500;
+  transition: background 0.15s, color 0.15s;
+}
+
+.hl-chip:hover span {
+  background: #ececec;
+}
+
+.hl-chip input:checked + span {
+  border-color: #000;
+  background: #000;
+  color: #fff;
+}
+
+.hl-chip input:focus-visible + span {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.hl-field input {
+  width: 100%;
+  height: 56px;
+  margin: 0;
+  padding: 0 18px;
+  border: 1px solid #c8c8c8;
+  border-radius: 0;
+  background: #fff;
+  color: var(--ink);
+  font-family: inherit;
+  font-size: 18px;
+  outline: none;
+  transition: border-color 0.15s;
+}
+
+.hl-field input:hover,
+.hl-field input:focus {
+  border-color: #000;
+}
+
+.hl-submit {
+  width: 100%;
+  height: 64px;
+  margin-top: 6px;
+  border: 0;
+  font-size: 18px;
+  cursor: pointer;
+}
+
+.hl-submit:disabled {
+  opacity: 0.6;
+  cursor: wait;
+}
+
+.hl-note,
+.hl-error {
+  margin: 6px 0 0;
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.4;
+}
+
+.hl-error {
+  color: var(--accent);
+  font-weight: 500;
+}
+
+.hl-done {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin: 0;
+  padding: 40px 0;
+  font-size: 18px;
+}
+
+.hl-done strong {
+  font-size: 32px;
+  text-transform: uppercase;
+}
+
+/* ---------- Головна: список послуг без фото ---------- */
+
+.sc {
+  padding: 120px 0;
+}
+
+.sc-title {
+  margin: 0 0 48px;
+  color: #000;
+  font-size: clamp(36px, 5vw, 64px);
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: -0.02em;
+  text-transform: uppercase;
+}
+
+.sc-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.sc-row {
+  display: grid;
+  grid-template-columns: 64px minmax(0, 1fr) auto;
+  gap: 24px;
+  align-items: center;
+  padding: 32px 0;
+  border-top: 1px solid #000;
+}
+
+.sc-row:last-child {
+  border-bottom: 1px solid #000;
+}
+
+.sc-num {
+  color: var(--muted);
+  font-size: 16px;
+  font-weight: 500;
+}
+
+.sc-name {
+  margin: 0 0 8px;
+  font-size: clamp(24px, 3vw, 36px);
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: -0.01em;
+  text-transform: uppercase;
+}
+
+.sc-text {
+  margin: 0;
+  color: var(--muted);
+  font-size: 17px;
+  line-height: 1.45;
+}
+
+/* ---------- Телефон: панель «Zadzwoń / Zamów» внизу екрана ---------- */
+
+.mbar {
+  display: none;
+}
+
+@media (max-width: 1107px) {
+  .hl-inner,
+  .sc-inner {
+    padding: 0 16px;
+  }
+}
+
+@media (max-width: 900px) {
+  .hl {
+    padding: 40px 0 56px;
+  }
+
+  .hl-inner {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 32px;
+  }
+
+  .hl-sub {
+    margin-top: 20px;
+    font-size: 18px;
+  }
+
+  /* на телефоні переваги й телефон — під формою, щоб форма була на першому екрані */
+  .hl-offer {
+    display: contents;
+  }
+
+  .hl-label,
+  .hl-title,
+  .hl-sub {
+    order: 0;
+  }
+
+  .hl-card {
+    order: 1;
+    margin: 0 -16px;
+    padding: 24px 16px;
+  }
+
+  .hl-benefits,
+  .hl-phone {
+    order: 2;
+    margin-top: 0;
+  }
+
+  .hl-label {
+    margin-bottom: 16px;
+  }
+
+  .hl-sub {
+    margin-bottom: 0;
+  }
+
+  .sc {
+    padding: 72px 0;
+  }
+
+  .sc-row {
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 16px;
+    padding: 24px 0;
+  }
+
+  .sc-num {
+    display: none;
+  }
+
+  .sc-button {
+    height: 48px;
+    padding: 0 20px;
+  }
+}
+
+@media (max-width: 640px) {
+  /* щільніший перший екран, щоб кнопка форми була видно над нижньою панеллю */
+  .hl {
+    padding-top: 24px;
+  }
+
+  .hl-inner {
+    gap: 20px;
+  }
+
+  .hl-label {
+    margin-bottom: 12px;
+  }
+
+  .hl-title {
+    font-size: 44px;
+  }
+
+  .hl-sub {
+    margin-top: 0;
+    font-size: 17px;
+  }
+
+  .hl-legend {
+    margin-bottom: 12px;
+    font-size: 18px;
+  }
+
+  .hl-services {
+    margin-bottom: 8px;
+  }
+
+  .hl-chip span {
+    height: 36px;
+    padding: 0 12px;
+    font-size: 14px;
+  }
+
+  .hl-field input {
+    height: 52px;
+  }
+
+  /* панель знизу на всю ширину: сіра «Zadzwoń» і червона «Zamów majstra» */
+  .mbar {
+    position: fixed;
+    z-index: 90;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    display: grid;
+    grid-template-columns: 1fr 1.4fr;
+    padding-bottom: env(safe-area-inset-bottom);
+    background: #fff;
+    border-top: 1px solid #000;
+  }
+
+  .mbar a {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 60px;
+    font-size: 16px;
+    font-weight: 700;
+    letter-spacing: 0.01em;
+    text-transform: uppercase;
+    text-decoration: none;
+  }
+
+  .mbar a span {
+    line-height: 1;
+    text-box: trim-both cap alphabetic;
+  }
+
+  .mbar-call {
+    color: #000;
+  }
+
+  .mbar-order {
+    background: var(--accent);
+    color: var(--accent-text);
+  }
+
+  /* місце під панель, щоб вона не закривала низ футера */
+  body:has(.mbar) {
+    padding-bottom: calc(60px + env(safe-area-inset-bottom));
+  }
+
+  .sc-row {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .sc-button {
+    justify-self: start;
   }
 }

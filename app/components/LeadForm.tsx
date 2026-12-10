@@ -1,13 +1,10 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { isContact } from "../lib/contact";
 import { PICK_HOME_SERVICE_EVENT } from "./ServiceCards";
 
 const PHONE = "+48 793 651 242";
-const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-// або e-mail, або номер із мінімум 9 цифр (дозволені пробіли, +, дужки й дефіс)
-const isContact = (v: string) =>
-  EMAIL_RE.test(v) || (v.replace(/\D/g, "").length >= 9 && /^[+\d\s()-]+$/.test(v));
 
 // Фінальна заявка — мінімалістичний чорний блок: білий заголовок по центру,
 // під ним в один ряд ім'я, телефон або e-mail і червона кнопка.
