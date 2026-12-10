@@ -1,31 +1,27 @@
-import Faq from "./components/Faq";
+import About from "./components/About";
+import Blog from "./components/Blog";
+import Districts from "./components/Districts";
+import Estimate from "./components/Estimate";
 import Footer from "./components/Footer";
 import Header from "./components/Header";
-import HeroLead from "./components/HeroLead";
-import LeadForm from "./components/LeadForm";
-import MobileBar from "./components/MobileBar";
-import ServiceCards from "./components/ServiceCards";
-import { FAQ } from "./lib/faq";
-import { faqJsonLd, homeServicesJsonLd, jsonLdHtml } from "./lib/seo";
+import HeroSlider from "./components/HeroSlider";
+import { homeServicesJsonLd, jsonLdHtml } from "./lib/seo";
 
-// Головна — три послуги: montaż mebli, złota rączka, remonty kosmetyczne.
-// Порядок: перший екран з формою заявки → список послуг → ще одна форма → часті запитання.
-// Без фото — усе веде до заявки або дзвінка; на телефоні внизу завжди панель «Zadzwoń / Zamów».
+// Головна — шапка, слайдер із трьома послугами, блок «Czym się zajmujemy», райони з мапою, «Zostaw swój numer», блог і футер.
 export default function Home() {
   return (
     <>
       {/* послуги для Google (schema.org) */}
       <script type="application/ld+json" dangerouslySetInnerHTML={jsonLdHtml(homeServicesJsonLd)} />
-      <script type="application/ld+json" dangerouslySetInnerHTML={jsonLdHtml(faqJsonLd(FAQ))} />
       <Header />
       <main id="main">
-        <HeroLead />
-        <ServiceCards />
-        <LeadForm />
-        <Faq />
+        <HeroSlider />
+        <About />
+        <Districts />
+        <Estimate />
+        <Blog />
       </main>
       <Footer />
-      <MobileBar />
     </>
   );
 }

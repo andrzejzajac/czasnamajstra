@@ -6,9 +6,12 @@ const nextConfig: NextConfig = {
   allowedDevOrigins: ["192.168.*.*"],
   // не показувати в заголовках відповіді, на чому зроблено сайт
   poweredByHeader: false,
-  // стара адреса сторінки послуг веде на нову
+  // старі адреси сторінки послуг (її видалено) ведуть на головну
   async redirects() {
-    return [{ source: "/naprawy", destination: "/uslugi", permanent: true }];
+    return [
+      { source: "/naprawy", destination: "/", permanent: true },
+      { source: "/uslugi", destination: "/", permanent: true },
+    ];
   },
 };
 

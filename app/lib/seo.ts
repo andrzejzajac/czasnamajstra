@@ -1,6 +1,6 @@
 // Спільні дані фірми для SEO: адреса сайту, контакти і розмітка schema.org (JSON-LD),
 // з якої Google розуміє, що це місцева фірма у Варшаві (послуги майстра).
-import { HOME_SERVICES } from "./services";
+import { HOME_SERVICES, type Service } from "./services";
 
 export const SITE_URL = "https://czasnamajstra.com";
 export const SITE_NAME = "Czas na Majstra";
@@ -20,7 +20,7 @@ export const DISTRICTS = [
   "Praga-Południe",
 ];
 
-const BUSINESS_ID = `${SITE_URL}/#business`;
+export const BUSINESS_ID = `${SITE_URL}/#business`;
 
 // Фірма — додається на всі сторінки (через layout).
 export const businessJsonLd = {
@@ -78,45 +78,27 @@ export const homeServicesJsonLd = {
     name: "Usługi",
     itemListElement: HOME_SERVICES.map((s) => ({
       "@type": "Offer",
-      itemOffered: { "@type": "Service", name: s.name, description: s.text },
+      itemOffered: { "@type": "Service", name: s.name, description: s.text, url: `${SITE_URL}/${s.slug}` },
     })),
   },
 };
 
-// Дрібні послуги — для сторінки /uslugi.
-export const repairsJsonLd = {
-  "@context": "https://schema.org",
-  "@type": "Service",
-  "@id": `${SITE_URL}/uslugi#uslugi`,
-  name: "Złota rączka — drobne naprawy w Warszawie",
-  serviceType: "Złota rączka",
-  provider: { "@id": BUSINESS_ID },
-  areaServed: { "@type": "City", name: "Warszawa" },
-  url: `${SITE_URL}/uslugi`,
-  hasOfferCatalog: {
-    "@type": "OfferCatalog",
-    name: "Usługi",
-    itemListElement: ["Drobne naprawy", "Składanie mebli", "Montaż kamer"].map((name) => ({
-      "@type": "Offer",
-      itemOffered: { "@type": "Service", name },
-    })),
-  },
-};
+// Одна послуга — для її окремої сторінки (/montaz-mebli …).
+export function serviceJsonLd(service: Service) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "Service",
+    "@id": `${SITE_URL}/${service.slug}#usluga`,
+    name: `${service.name} w Warszawie`,
+    serviceType: service.name,
+    description: service.intro.join(" "),
+    provider: { "@id": BUSINESS_ID },
+    areaServed: { "@type": "City", name: "Warszawa" },
+    url: `${SITE_URL}/${service.slug}`,
+  };
+}
 
 // Вставка JSON-LD у сторінку: екрануємо «<», щоб текст не зміг закрити тег <script>.
 export function jsonLdHtml(data: object) {
   return { __html: JSON.stringify(data).replace(/</g, "\\u003c") };
-}
-
-// Часті запитання — розмітка FAQPage для головної.
-export function faqJsonLd(items: { question: string; answer: string }[]) {
-  return {
-    "@context": "https://schema.org",
-    "@type": "FAQPage",
-    mainEntity: items.map((item) => ({
-      "@type": "Question",
-      name: item.question,
-      acceptedAnswer: { "@type": "Answer", text: item.answer },
-    })),
-  };
 }

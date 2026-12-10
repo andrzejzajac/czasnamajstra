@@ -22,17 +22,20 @@ export async function POST(request: Request) {
 
   const form = await request.formData();
   const problem = String(form.get("problem") ?? "").trim().slice(0, MAX_PROBLEM_LENGTH);
-  // контакт — телефон або e-mail (у формі на головній можна вписати будь-що з двох)
+  // контакт — що завгодно, що вписали в поле (телефон, e-mail чи просто текст)
   const phone = String(form.get("phone") ?? "").trim().slice(0, 100);
   // ім'я — з форми на головній (у старих формах його немає)
   const name = String(form.get("name") ?? "").trim().slice(0, 80);
   const isEmail = EMAIL_RE.test(phone);
+  const isPhone = phone.replace(/\D/g, "").length >= 9 && /^[+\d\s()-]+$/.test(phone);
+  const contactLabel = isEmail ? "E-mail" : isPhone ? "Telefon" : "Kontakt";
   const files = form
     .getAll("files")
     .filter((f): f is File => f instanceof File && f.size > 0)
     .slice(0, MAX_FILES);
 
-  if (!problem || (!isEmail && phone.replace(/\D/g, "").length < 9)) {
+  // не відправляємо лише порожню заявку
+  if (!problem || !phone) {
     return NextResponse.json({ error: "invalid" }, { status: 400 });
   }
 
@@ -41,7 +44,7 @@ export async function POST(request: Request) {
     "",
     ...(name ? [`<b>Imię:</b> ${escapeHtml(name)}`] : []),
     `<b>Opis:</b> ${escapeHtml(problem)}`,
-    `<b>${isEmail ? "E-mail" : "Telefon"}:</b> ${escapeHtml(phone)}`,
+    `<b>${contactLabel}:</b> ${escapeHtml(phone)}`,
     files.length ? `<b>Pliki:</b> ${files.length}` : "<b>Pliki:</b> brak",
   ].join("\n");
 
